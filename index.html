@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="main-container">
+        <h1>Simple Weather App</h1>
+        <div class="form-search-city">
+            <form action="">
+                <input type="text" placeholder="Search for a city">
+                <button type="submit">Search</button>
+            </form>
+            
+        </div>
+        <div class="results-container">
+            <ul class="results">
+                <li>
+                    <div class="card-wrapper">
+                        <div class=" card card-country">
+                            <div class="flag-country-container">
+                                <div class="flag">
+                                    <img src="src/flags/1x1/mx.svg" alt="country-flag">
+                                </div>
+                                <div class="data">
+                                    <div class="name">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        <h2>Guadalajara</h2>
+                                    </div>
+                                    <ul>
+                                        <li>Jaliso</li>
+                                        <li>Guadalajara Municipality</li>
+                                    </ul>
+                                </div>
+                                
+                            </div>     
+                        </div>
+                        <div class="card extra-data-country">
+                            <div class=" extra-data longitude">
+                                <i class="fa-solid fa-globe"></i>
+                                <p>Longitude: -103.39182</p>
+                            </div>
+                            <div class="extra-data latitude">
+                                <i class="fa-solid fa-location-arrow"></i>
+                                <p>Latitude: 20.66682</p>
+                            </div>
+                            <div class="extra-data timezone">
+                                <i class="fa-solid fa-map"></i>
+                                <p>Timezone: America/Mexico_City</p>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <!-- <li>
+                    <div class=" card card-weather">
+                        <div class="country-data">
+                            <h2>Guadalajara</h2>
+                            <span>MX</span>
+                        </div>
+                        <h3>Viernes, 10pm</h3>
+                        <p class="tempeture">33</p>
+                        <img src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/162656/01n.svg" alt="" style="width: 100px;">
+                        <p>Sunny</p>
+                    </div>
+                </li> -->
+            </ul>
+        </div>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
