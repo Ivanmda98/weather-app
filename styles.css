@@ -17,8 +17,7 @@ body {
 }
 
 .main-container {
-    width: min(800px, 100%);
-    height: 100vh;
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -87,24 +86,63 @@ body {
 .main-container .form-search-city form button:hover {
     cursor: pointer;
     transform: scale(1.12);
-} 
-
-.results-container {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }
+
+.input-wrapper .input-message-container {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+.input-wrapper .input-message-container span{
+    color: #EBF3FF;
+    font-size: clamp(0.5rem, 3vw, 1rem);
+}
+.input-wrapper .input-message-container i{
+    color: #EBF3FF;
+    font-size: clamp(0.5rem, 3vw, 1rem);
+}
+
+.results-container  {
+    width: 100%;
+}
+
 .results-container .results {
     width: 100%;
     list-style: none;
     margin: 0;
     padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.results-container .results li{
     display: flex;
     justify-content: center;
+}
+
+.results-container .results .error-container {
+    width: 100%;
+    grid-column-start: 1;
+    grid-column-end: 4;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 1rem;
-    flex-wrap: nowrap;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.results-container .results .error-container i{
+    font-size: clamp(2rem, 3vw, 5rem);
+    color: #EBF3FF;
+}
+.results-container .results .error-container h2{
+    font-size: clamp(2rem, 3vw, 5rem);
+    text-align: center;
+    color: #EBF3FF;
 }
 
 .card {
@@ -170,26 +208,35 @@ body {
 
 .card-country {
     background-color: #EBF3FF;
-    width: 350px;
+    width: 100%;
+    min-width: 350px;
+    height: 100%;
+    min-height: 150px;
     display: flex;
     flex-direction: column;
-    padding: 2rem;
+    padding: 1.5rem;
     border-radius: 1rem;
     transition: all ease-in-out 0.5s;
+    justify-content: center;
 }
 
 .flag-country-container {
     display: flex;
-    width: 100%;
     align-items: center;
+    justify-content: center;
     flex-wrap: nowrap;
     gap: 1rem;
 }
 
 .flag {
-    width: 100%;
     border-radius: 50%;
     overflow: hidden;
+    width: 72px;
+    min-width: 72px;
+}
+
+.data {
+    width: 100%;
 }
 
 .data h2 {
@@ -203,16 +250,22 @@ body {
     list-style: none;
     margin: 0;
     padding: 0;
+    align-items: start;
 }
 
 .data ul li{
-    font-size: small;
+    font-size: clamp(0.5rem, 3vw, 0.8rem);
 }
 
 .data .name {
  display: flex;
  align-items: center;
  gap: 0.2rem;
+}
+
+.data .name h2 {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+
 }
 
 .extra-data-country {
@@ -247,8 +300,34 @@ body {
     gap: 0.5rem;
 }
 
+.extra-data p{
+   font-size: clamp(.5rem, 3vw, .8rem);
+}
+
+@media screen and (max-width: 900px) {
+    .results-container .results {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: nowrap;
+        flex-direction: column;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .results-container .results {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+}
+
+
+
 
 @media screen and (max-width: 450px) {
+
     .main-container .form-search-city form {
         flex-direction: column;
         align-items: center;
@@ -257,9 +336,6 @@ body {
     .main-container .form-search-city form button {
         width: 100%;
         height: 50px;
-    }
-    .results-container .results {
-        flex-direction: column;
     }
     
     .card-weather {
@@ -279,5 +355,16 @@ body {
         position: static;
         width: 30px;
         height: 20px;
+    }
+
+    .card-country {
+        width: 300px;
+        min-width: 260px;
+        min-height: 150px;
+        padding: 1rem;
+    }
+
+    .extra-data-country {
+        padding: 1rem;
     }
 }
